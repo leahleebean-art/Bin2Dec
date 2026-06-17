@@ -1,0 +1,255 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef4f8;
+  --ink: #17202a;
+  --muted: #607080;
+  --line: #d8e1ea;
+  --primary: #1f7a68;
+  --primary-dark: #15594d;
+  --accent: #b85c38;
+  --success: #147a42;
+  --warning: #9a6500;
+  --error: #b42318;
+  --shadow: 0 18px 45px rgba(23, 32, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    linear-gradient(120deg, rgba(31, 122, 104, 0.12), transparent 34%),
+    linear-gradient(240deg, rgba(184, 92, 56, 0.11), transparent 32%),
+    var(--bg);
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.app-header {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.eyebrow,
+.section-label,
+.result-label {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+h1 {
+  margin-top: 8px;
+  font-size: 2.4rem;
+}
+
+h2 {
+  margin-top: 6px;
+  font-size: 1.25rem;
+}
+
+.intro {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fbfdff;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 122, 104, 0.16);
+}
+
+.primary-button,
+.secondary-button,
+.difficulty-button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button {
+  padding: 0 18px;
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.primary-button:hover {
+  background: var(--primary-dark);
+}
+
+.secondary-button {
+  width: 100%;
+  margin-top: 16px;
+  color: var(--primary);
+  background: var(--surface-soft);
+}
+
+.secondary-button:hover {
+  background: #dcebe6;
+}
+
+.message {
+  min-height: 22px;
+  margin: 10px 0 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.message.info {
+  color: var(--primary);
+}
+
+.message.success {
+  color: var(--success);
+}
+
+.message.warning {
+  color: var(--warning);
+}
+
+.message.error {
+  color: var(--error);
+}
+
+.result-box,
+.question-box {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+#decimal-result,
+#practice-question {
+  overflow-wrap: anywhere;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.difficulty-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.difficulty-button {
+  padding: 0 10px;
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.difficulty-button.active {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.question-box {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 24px, 560px);
+    padding: 28px 0;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .input-row,
+  .difficulty-group {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+}
