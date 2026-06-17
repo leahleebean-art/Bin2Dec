@@ -21,6 +21,12 @@ test("binaryToDecimal rejects invalid binary strings", () => {
   assert.throws(() => binaryToDecimal("abc"), /Invalid binary input/);
 });
 
+test("binaryToDecimal rejects binary strings longer than 53 bits", () => {
+  const longBinary = "1".repeat(54);
+
+  assert.throws(() => binaryToDecimal(longBinary), /too long/);
+});
+
 test("sanitizeBinaryInput keeps only zeroes and ones", () => {
   assert.deepEqual(sanitizeBinaryInput("1011"), {
     value: "1011",

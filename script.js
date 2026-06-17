@@ -3,6 +3,10 @@ function binaryToDecimal(binary) {
     throw new Error("Invalid binary input");
   }
 
+  if (binary.length > 53) {
+    throw new Error("Binary input is too long");
+  }
+
   return binary.split("").reduce((total, digit) => total * 2 + Number(digit), 0);
 }
 
