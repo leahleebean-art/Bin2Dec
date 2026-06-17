@@ -208,6 +208,11 @@ node --test tests/logic.test.js
 
 Expected: PASS for all 5 tests.
 
+Quality-review follow-up: Task 1 also adds a guard that rejects binary strings longer than
+53 bits with `Binary input is too long`, plus a regression test using a 54-character
+binary string. This prevents JavaScript `Number` precision loss and must be preserved
+by later tasks.
+
 - [ ] **Step 5: Commit the core logic**
 
 Run:
@@ -368,6 +373,10 @@ Create `index.html`:
 ```
 
 - [ ] **Step 4: Replace `script.js` with logic plus DOM wiring**
+
+Preserve the Task 1 quality-review follow-up: `binaryToDecimal` must reject binary
+strings longer than 53 bits, and the conversion UI must catch that error and show
+`二进制数字太长，请输入 53 位以内` instead of crashing.
 
 Replace `script.js` with:
 

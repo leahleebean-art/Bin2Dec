@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二进制转十进制练习</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">Bin2Dec</p>
+      <h1>二进制转十进制练习</h1>
+      <p class="intro">输入二进制查看结果，或用随机题目练习换算。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="二进制转换和练习工具">
+      <article class="panel" aria-labelledby="converter-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">转换器</p>
+            <h2 id="converter-title">二进制转十进制</h2>
+          </div>
+        </div>
+
+        <label class="field-label" for="binary-input">二进制数字</label>
+        <div class="input-row">
+          <input
+            id="binary-input"
+            class="text-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="例如 1010"
+            aria-describedby="conversion-message"
+          >
+          <button id="convert-button" class="primary-button" type="button">转换</button>
+        </div>
+
+        <p id="conversion-message" class="message" aria-live="polite"></p>
+
+        <div class="result-box">
+          <span class="result-label">十进制结果</span>
+          <strong id="decimal-result">等待输入</strong>
+        </div>
+      </article>
+
+      <article class="panel" aria-labelledby="practice-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">练习模式</p>
+            <h2 id="practice-title">随机题目</h2>
+          </div>
+        </div>
+
+        <div class="difficulty-group" id="difficulty-buttons" aria-label="选择练习难度">
+          <button class="difficulty-button active" type="button" data-level="simple">简单 4 位</button>
+          <button class="difficulty-button" type="button" data-level="standard">标准 8 位</button>
+          <button class="difficulty-button" type="button" data-level="challenge">挑战 12 位</button>
+        </div>
+
+        <div class="question-box">
+          <span class="result-label">当前题目</span>
+          <strong id="practice-question">1000</strong>
+        </div>
+
+        <label class="field-label" for="practice-answer">你的十进制答案</label>
+        <div class="input-row">
+          <input
+            id="practice-answer"
+            class="text-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="输入答案"
+            aria-describedby="practice-feedback"
+          >
+          <button id="submit-answer" class="primary-button" type="button">提交</button>
+        </div>
+
+        <p id="practice-feedback" class="message" aria-live="polite"></p>
+
+        <button id="next-question" class="secondary-button" type="button">下一题</button>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
