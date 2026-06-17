@@ -182,6 +182,10 @@ function initializeApp() {
     }
   });
 
+  practiceAnswer.addEventListener("input", () => {
+    setMessage(practiceFeedback, "");
+  });
+
   nextQuestion.addEventListener("click", () => createQuestion(true));
 
   createQuestion(false);
